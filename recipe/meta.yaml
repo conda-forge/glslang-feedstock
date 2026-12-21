@@ -9,7 +9,7 @@ source:
   sha256: 68b6beb0d4575fdac61b0530a46a427993543124f751fd08954048b4bf6ec04e
 
 build:
-  number: 0
+  number: 1
   run_exports:
     # They seem to use so names with the major version, so lets stick with that
     - {{ pin_subpackage('glslang', 'x') }}
@@ -34,12 +34,12 @@ test:
     - glslangValidator --version
     - test -f ${PREFIX}/lib/libglslang${SHLIB_EXT}             # [unix]
     - test -f ${PREFIX}/lib/libSPIRV${SHLIB_EXT}               # [unix]
-    # hmaarrfk: 2023/06
-    # I'm not successful at building shared libraries on windows
-    - if not exist %PREFIX%\\Library\\lib\\glslang.lib exit 1  # [win]
-    - if not exist %PREFIX%\\Library\\lib\\SPIRV.lib   exit 1  # [win]
-    # - if not exist %PREFIX%\\Library\\bin\\glslang.dll exit 1  # [win]
-    # - if not exist %PREFIX%\\Library\\bin\\SPIRV.dll   exit 1  # [win]
+    - if not exist %LIBRARY_BIN%\\glslang.dll exit 1                          # [win]
+    - if not exist %LIBRARY_LIB%\\glslang.lib exit 1                          # [win]
+    - if not exist %LIBRARY_BIN%\\SPIRV.dll exit 1                            # [win]
+    - if not exist %LIBRARY_LIB%\\SPIRV.lib exit 1                            # [win]
+    - if not exist %LIBRARY_BIN%\\glslang-default-resource-limits.dll exit 1  # [win]
+    - if not exist %LIBRARY_LIB%\\glslang-default-resource-limits.lib exit 1  # [win]
 
 about:
   home: https://github.com/KhronosGroup/glslang
